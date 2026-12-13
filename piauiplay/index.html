@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piauí Play — Filmes e documentários do Piauí</title>
+  <meta name="description" content="Plataforma gratuita de filmes e documentários produzidos no e sobre o Piauí." />
+  <meta property="og:title" content="Piauí Play" />
+  <meta property="og:description" content="O Piauí merece ser visto pelo mundo. Filmes e documentários piauienses, de graça." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070b1a'/><path d='M12 9l11 7-11 7z' fill='%23f5c400'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <a href="#/" class="logo" aria-label="Piauí Play — início"><span class="logo-a">Piauí</span><span class="logo-b">Play</span></a>
+      <label class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar filmes e documentários..." autocomplete="off" />
+      </label>
+      <nav class="topo-acoes">
+        <a href="#/" class="link-inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Início</span>
+        </a>
+        <div id="area-usuario"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="rodape">
+    <div class="rodape-inner">
+      <div class="logo"><span class="logo-a">Piauí</span><span class="logo-b">Play</span></div>
+      <p>Cinema e documentário do Piauí, de graça, para todo mundo.</p>
+      <p class="rodape-pequeno">© <span id="ano"></span> Piauí Play</p>
+    </div>
+  </footer>
+
+  <!-- Janela de login / cadastro -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-fechar" data-fechar aria-label="Fechar">×</button>
+      <div class="logo logo-modal" id="modal-titulo"><span class="logo-a">Piauí</span><span class="logo-b">Play</span></div>
+      <p class="modal-sub" id="modal-sub">Crie sua conta gratuita</p>
+      <form id="form-auth" novalidate>
+        <div class="campo" id="campo-nome">
+          <label for="f-nome">Nome completo</label>
+          <input id="f-nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" />
+        </div>
+        <div class="campo">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required />
+        </div>
+        <div class="campo">
+          <label for="f-senha">Senha</label>
+          <input id="f-senha" name="senha" type="password" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
+        </div>
+        <p class="form-erro" id="form-erro" role="alert"></p>
+        <button class="btn btn-amarelo btn-cheio" type="submit" id="btn-auth">Criar conta</button>
+      </form>
+      <p class="modal-troca"><span id="troca-texto">Já tem conta?</span> <button type="button" id="troca-modo">Entrar</button></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
